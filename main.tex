@@ -76,6 +76,56 @@
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-4pt}}
 
 %-------------------------------------------
+% VARIANTS: A = Applied AI / ML (default), B = Software Engineer (AI-focused)
+% Build A: latexmk -pdf -jobname=resume-ai main.tex
+% Build B: latexmk -pdf -jobname=resume-swe -usepretex='\def\buildswe{}' main.tex
+% (or just run: make)
+% Every bullet is defined ONCE below; the variants only change order and selection.
+%-------------------------------------------
+\newif\ifswe
+\ifdefined\buildswe \swetrue \fi
+
+% EatClub SDE-1
+\newcommand{\sdeAgents}{\resumeItem{Built execution-capable \textbf{Claude Code agents with custom Skills} running the ML lifecycle end to end (auto-annotation, YOLO/VLM training, evaluation, deployment), cutting model turnaround by \textbf{~90\%}.}}
+\newcommand{\sdeFleet}{\resumeItem{Authored \textbf{fleet-operations Skills} that SSH into outlet PCs to deploy the vision app (pre-flight checks, OpenVINO verification, failure triage, audited auto-fixes) and to run attendance-failure RCA from logs; cut manual ops effort by \textbf{80\%}.}}
+\newcommand{\sdeRag}{\resumeItem{Built a \textbf{RAG Slack assistant} (pgvector) that engineers use to search code across \textbf{16 repositories}.}}
+\newcommand{\sdeVlm}{\resumeItem{Shipped \textbf{VLM pipelines on the OpenAI Batch API} for camera inspection (lens obstruction and cleaning, \textbf{\textasciitilde6.7K frames/day}) and pizza veg/non-veg audits, at \textbf{half} the standard API price.}}
+% EatClub intern
+\newcommand{\intCctv}{\resumeItem{Built the \textbf{CCTV attendance and anti-spoofing system} (dlib face-match, blink-liveness, YOLOv8/OpenVINO phone and screen detection) across \textbf{550+ outlets and 7,000+ cameras}, cutting proxy attendance from \textbf{22\% to 1\%} and lifting check-in success from \textbf{82\% to 98\%}.}}
+\newcommand{\intAnnot}{\resumeItem{Designed \textbf{annotation pipelines} mixing human review with VLM and SAM 3 auto-annotation, cutting dataset turnaround from \textbf{weeks to days}.}}
+\newcommand{\intSplit}{\resumeItem{Split shared monolith Docker images into \textbf{8 independently deployable CV services} (grooming, drink-bag, pizza, face-match, people count), each with its own GitLab CI/CD (pylint, mypy, bandit), tests and Airflow task.}}
+% 3W
+\newcommand{\wEmail}{\resumeItem{Built the startup's first \textbf{bulk email campaign system}; campaigns lifted app installs \textbf{20\%} (5K to 6K) within weeks of launch.}}
+\newcommand{\wRbac}{\resumeItem{Introduced \textbf{role-based access control} to a previously unrestricted admin panel, covering moderator promotion, demotion and privilege management.}}
+\newcommand{\wNotif}{\resumeItem{Built the first \textbf{real-time in-app notification system} (Socket.IO, Node.js, MongoDB).}}
+% Projects
+\newcommand{\projAutism}{
+  \resumeProjectHeading
+    {\href{https://YOUR-AUTISM-DETECTION-LINK}{\textbf{\underline{Autism Detection}}} $|$ \emph{Python, Scikit-learn, NumPy, Pandas}}{\textbf{Live}}
+    \resumeItemListStart
+      \resumeItem{Built an autism detection system on \textbf{HOG facial features}; trained and compared KNN, SVM, XGBoost and Random Forest.}
+      \resumeItem{Reached 90\%+ precision and recall on 130+ facial images with \textbf{XGBoost} and \textbf{Random Forest}.}
+      \resumeItem{Deployed a Streamlit app for real-time image upload and prediction (under 5s inference).}
+    \resumeItemListEnd
+}
+\newcommand{\projHuddle}{
+  \resumeProjectHeading
+    {\href{https://github.com/kumar09sahil/chat-app-functional}{\textbf{\underline{Huddle Chat}}} $|$ \emph{TypeScript, Express, Socket.IO, PostgreSQL, MongoDB, Redis, Kafka, Prometheus}}{}
+    \resumeItemListStart
+      \resumeItem{Built a real-time chat backend with a \textbf{transactional outbox} (PostgreSQL to Kafka) and Redis-backed Socket.IO fan-out; a load test of \textbf{1,000 messages from 50 concurrent users} had \textbf{zero lost or duplicated deliveries}.}
+      \resumeItem{Made sends \textbf{idempotent} via client message IDs: 10 concurrent retries stored exactly \textbf{one} message; membership checks blocked every non-member read and socket join.}
+      \resumeItem{Load-tested and traced burst latency to a serial outbox poller; rewrote it with batched Kafka sends and \texttt{SKIP LOCKED} draining, cutting p95 delivery from \textbf{32 s to under 0.9 s}.}
+    \resumeItemListEnd
+}
+% Skills rows
+\newcommand{\skLang}{\textbf{Languages}{: Python, C++, C, JavaScript, SQL}}
+\newcommand{\skMl}{\textbf{ML / CV}{: PyTorch, YOLOv8, SAM 3, OpenCV, ONNX, OpenVINO, dlib, Scikit-learn, NumPy, Pandas}}
+\newcommand{\skLlm}{\textbf{LLM / Agents}{: VLM pipelines, OpenAI Batch API, RAG, pgvector, Claude Code Skills, Whisper ASR}}
+\newcommand{\skBe}{\textbf{Backend and Data}{: FastAPI, Node.js, Express.js, PostgreSQL, MongoDB, Redis, Kafka, Apache Airflow}}
+\newcommand{\skOps}{\textbf{Cloud and DevOps}{: AWS, GCP, Kubernetes, Docker, GitLab CI/CD, systemd, Sentry, ELK, Git}}
+\newcommand{\skFe}{\textbf{Frontend}{: React.js, React-Redux, HTML, CSS}}
+
+%-------------------------------------------
 \begin{document}
 
 %----------HEADING----------
@@ -92,7 +142,11 @@
 
 %-----------SUMMARY-----------
 \section{Summary}
+\ifswe
+\small{Software engineer building production backends and AI systems: CI/CD and Airflow pipelines for 8 CV services, fleet automation across 550+ outlets and 7,000+ cameras, and a Kafka/PostgreSQL real-time chat backend.}
+\else
 \small{Applied AI engineer who builds, deploys and operates production computer-vision, VLM and agentic systems across 550+ restaurant outlets and 7,000+ cameras, from model training to CI/CD, Airflow scheduling and on-device inference.}
+\fi
 
 %-----------EXPERIENCE-----------
 \section{Experience}
@@ -105,26 +159,44 @@
     \resumeSubSubheading
       {SDE-1 (Applied AI)}{Jun 2026 -- Present}
     \resumeItemListStart
-      \resumeItem{Built execution-capable \textbf{Claude Code agents with custom Skills} running the ML lifecycle end to end (auto-annotation, YOLO/VLM training, evaluation, deployment), cutting model turnaround by \textbf{~90\%}.}
-      \resumeItem{Authored \textbf{fleet-operations Skills} that SSH into outlet PCs to deploy the vision app (pre-flight checks, OpenVINO verification, failure triage, audited auto-fixes) and to run attendance-failure RCA from logs; cut manual ops effort by \textbf{80\%}.}
-      \resumeItem{Built a \textbf{RAG Slack assistant} (pgvector) that engineers use to search code across \textbf{16 repositories}.}
-      \resumeItem{Shipped \textbf{VLM pipelines on the OpenAI Batch API} for camera inspection (lens obstruction and cleaning, \textbf{\textasciitilde6.7K frames/day}) and pizza veg/non-veg audits, at \textbf{half} the standard API price.}
+      \ifswe
+      \sdeFleet
+      \sdeAgents
+      \sdeRag
+      \sdeVlm
+    \else
+      \sdeAgents
+      \sdeVlm
+      \sdeFleet
+      \sdeRag
+    \fi
     \resumeItemListEnd
     \resumeSubSubheading
       {Software Engineering Intern (Computer Vision)}{Jan 2026 -- Jun 2026}
     \resumeItemListStart
-      \resumeItem{Built the \textbf{CCTV attendance and anti-spoofing system} (dlib face-match, blink-liveness, YOLOv8/OpenVINO phone and screen detection) across \textbf{550+ outlets and 7,000+ cameras}, cutting proxy attendance from \textbf{22\% to 1\%} and lifting check-in success from \textbf{82\% to 98\%}.}
-      \resumeItem{Designed \textbf{annotation pipelines} mixing human review with VLM and SAM 3 auto-annotation, cutting dataset turnaround from \textbf{weeks to days}.}
-      \resumeItem{Split shared monolith Docker images into \textbf{8 independently deployable CV services} (grooming, drink-bag, pizza, face-match, people count), each with its own GitLab CI/CD (pylint, mypy, bandit), tests and Airflow task.}
+      \ifswe
+      \intSplit
+      \intCctv
+      \intAnnot
+    \else
+      \intCctv
+      \intAnnot
+      \intSplit
+    \fi
     \resumeItemListEnd
 
   \resumeSubheading
     {3W Business Private Limited}{Nov 2024 -- Feb 2025}
     {Full-Stack Intern (MERN)}{}
     \resumeItemListStart
-      \resumeItem{Built the startup's first \textbf{bulk email campaign system}; campaigns lifted app installs \textbf{20\%} (5K to 6K) within weeks of launch.}
-      \resumeItem{Introduced \textbf{role-based access control} to a previously unrestricted admin panel, covering moderator promotion, demotion and privilege management.}
-      \resumeItem{Built the first \textbf{real-time in-app notification system} (Socket.IO, Node.js, MongoDB).}
+      \ifswe
+      \wEmail
+      \wRbac
+      \wNotif
+    \else
+      \wEmail
+      \wRbac
+    \fi
     \resumeItemListEnd
 
 \resumeSubHeadingListEnd
@@ -133,21 +205,13 @@
 \section{Projects}
 \resumeSubHeadingListStart
 
-  \resumeProjectHeading
-    {\href{https://YOUR-AUTISM-DETECTION-LINK}{\textbf{\underline{Autism Detection}}} $|$ \emph{Python, Scikit-learn, NumPy, Pandas}}{\textbf{Live}}
-    \resumeItemListStart
-      \resumeItem{Built an autism detection system on \textbf{HOG facial features}; trained and compared KNN, SVM, XGBoost and Random Forest.}
-      \resumeItem{Reached 90\%+ precision and recall on 130+ facial images with \textbf{XGBoost} and \textbf{Random Forest}.}
-      \resumeItem{Deployed a Streamlit app for real-time image upload and prediction (under 5s inference).}
-    \resumeItemListEnd
-
-  \resumeProjectHeading
-    {\href{https://github.com/kumar09sahil/chat-app-functional}{\textbf{\underline{Huddle Chat}}} $|$ \emph{TypeScript, Express, Socket.IO, PostgreSQL, MongoDB, Redis, Kafka, Prometheus}}{}
-    \resumeItemListStart
-      \resumeItem{Built a real-time chat backend with a \textbf{transactional outbox} (PostgreSQL to Kafka) and Redis-backed Socket.IO fan-out; a load test of \textbf{1,000 messages from 50 concurrent users} had \textbf{zero lost or duplicated deliveries}.}
-      \resumeItem{Made sends \textbf{idempotent} via client message IDs: 10 concurrent retries stored exactly \textbf{one} message; membership checks blocked every non-member read and socket join.}
-      \resumeItem{Load-tested and traced burst latency to a serial outbox poller; rewrote it with batched Kafka sends and \texttt{SKIP LOCKED} draining, cutting p95 delivery from \textbf{32 s to under 0.9 s}.}
-    \resumeItemListEnd
+\ifswe
+  \projHuddle
+  \projAutism
+\else
+  \projAutism
+  \projHuddle
+\fi
 
 \resumeSubHeadingListEnd
 
@@ -155,12 +219,11 @@
 \section{Technical Skills}
 \begin{itemize}[leftmargin=0.15in, label={}]
   \small{\item{
-    \textbf{Languages}{: Python, C++, C, JavaScript, SQL} \\
-    \textbf{ML / CV}{: PyTorch, YOLOv8, SAM 3, OpenCV, ONNX, OpenVINO, dlib, Scikit-learn, NumPy, Pandas} \\
-    \textbf{LLM / Agents}{: VLM pipelines, OpenAI Batch API, RAG, pgvector, Claude Code Skills, Whisper ASR} \\
-    \textbf{Backend and Data}{: FastAPI, Node.js, Express.js, PostgreSQL, MongoDB, Redis, Kafka, Apache Airflow} \\
-    \textbf{Cloud and DevOps}{: AWS, GCP, Kubernetes, Docker, GitLab CI/CD, systemd, Sentry, ELK, Git} \\
-    \textbf{Frontend}{: React.js, React-Redux, HTML, CSS}
+  \ifswe
+    \skLang \\ \skBe \\ \skOps \\ \skMl \\ \skLlm \\ \skFe
+  \else
+    \skLang \\ \skMl \\ \skLlm \\ \skBe \\ \skOps \\ \skFe
+  \fi
   }}
 \end{itemize}
 
