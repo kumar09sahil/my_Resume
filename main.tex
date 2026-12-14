@@ -1,0 +1,186 @@
+%-------------------------
+% Sahil Kumar - Resume (Overleaf / pdflatex)
+% Based on the "Jake's Resume" layout
+%-------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Margins
+\addtolength{\oddsidemargin}{-0.55in}
+\addtolength{\evensidemargin}{-0.55in}
+\addtolength{\textwidth}{1.1in}
+\addtolength{\topmargin}{-0.6in}
+\addtolength{\textheight}{1.2in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule\vspace{-4pt}]
+
+\pdfgentounicode=1
+
+% Custom commands
+\newcommand{\resumeItem}[1]{\item\small{#1 \vspace{-2pt}}}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+  \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+  \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.2in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-4pt}}
+
+%-------------------------------------------
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+  {\Huge \scshape Sahil Kumar} \\ \vspace{3pt}
+  \small
+  +91-9661629555 $|$
+  \href{mailto:kumarsahil281206@gmail.com}{\underline{kumarsahil281206@gmail.com}} $|$
+  \href{https://www.linkedin.com/in/sahil-kumar-74333227a/}{\underline{LinkedIn}} $|$
+  \href{https://github.com/kumar09sahil}{\underline{GitHub}} $|$
+  \href{https://leetcode.com/u/kumarsahil_2004/}{\underline{LeetCode}} $|$
+  \href{https://www.codechef.com/users/witty_fame_51}{\underline{CodeChef}}
+\end{center}
+
+%-----------SUMMARY-----------
+\section{Summary}
+\small{Applied ML engineer shipping production computer-vision, VLM, speech and agentic-AI systems across 550+ restaurant outlets and 7,000+ cameras. Most interested in applied ML where model quality, latency, cost and reliability all matter.}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {EatClub / Box8 (Data-Tech)}{Jan 2026 -- Present}
+    {Computer Vision \& ML (fraud prevention, anti-spoofing, MLOps)}{India}
+
+    \resumeSubSubheading
+      {SDE-1 (Applied AI)}{Jun 2026 -- Present}
+    \resumeItemListStart
+      \resumeItem{Built execution-capable \textbf{Claude Code agents with custom Skills} running the ML lifecycle end to end (auto-annotation, YOLO/VLM training, evaluation, deployment), cutting model turnaround by \textbf{~90\%}.}
+      \resumeItem{Built agents for \textbf{Airflow failure root-cause analysis} and fleet operations, cutting manual ops effort by \textbf{80\%}.}
+      \resumeItem{Built a \textbf{RAG Slack assistant} (pgvector) that engineers use to search code across \textbf{16 repositories}.}
+      \resumeItem{Evaluated \textbf{VLMs/foundation models} for veg/non-veg classification and camera-inspection checks; built \textbf{ASR} order-ID extraction from call recordings.}
+    \resumeItemListEnd
+    \resumeSubSubheading
+      {Software Engineering Intern (Computer Vision)}{Jan 2026 -- Jun 2026}
+    \resumeItemListStart
+      \resumeItem{Built the \textbf{CCTV attendance and anti-spoofing system} (dlib face-match, blink-liveness, YOLOv8/OpenVINO phone and screen detection) across \textbf{550+ outlets and 7,000+ cameras}, cutting proxy attendance from \textbf{22\% to 1\%} and lifting check-in success from \textbf{82\% to 98\%}.}
+      \resumeItem{Designed \textbf{annotation pipelines} mixing human review with VLM and SAM 3 auto-annotation, cutting dataset turnaround from \textbf{weeks to days}.}
+      \resumeItem{Owned the \textbf{GitLab CI/CD} flow (pylint, mypy, bandit) and Airflow DAGs for production jobs; converted to full-time SDE-1.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {3W Business Private Limited}{Nov 2024 -- Feb 2025}
+    {Full-Stack Intern (MERN)}{}
+    \resumeItemListStart
+      \resumeItem{Built the startup's first \textbf{bulk email campaign system}; campaigns lifted app installs \textbf{20\%} (5K to 6K) within weeks of launch.}
+      \resumeItem{Introduced \textbf{role-based access control} to a previously unrestricted admin panel, covering moderator promotion, demotion and privilege management.}
+      \resumeItem{Built the first \textbf{real-time in-app notification system} (Socket.IO, Node.js, MongoDB).}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+\resumeSubHeadingListStart
+
+  \resumeProjectHeading
+    {\href{https://YOUR-AUTISM-DETECTION-LINK}{\textbf{\underline{Autism Detection}}} $|$ \emph{Python, Scikit-learn, NumPy, Pandas}}{\textbf{Live}}
+    \resumeItemListStart
+      \resumeItem{Built an autism detection system on \textbf{HOG facial features}; trained and compared KNN, SVM, XGBoost and Random Forest.}
+      \resumeItem{Reached 90\%+ precision and recall on 130+ facial images with \textbf{XGBoost} and \textbf{Random Forest}.}
+      \resumeItem{Deployed a Streamlit app for real-time image upload and prediction (under 5s inference).}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\href{https://github.com/kumar09sahil/chat-app-functional}{\textbf{\underline{Huddle Chat}}} $|$ \emph{TypeScript, Express, Socket.IO, PostgreSQL, MongoDB, Redis, Kafka, Prometheus}}{}
+    \resumeItemListStart
+      \resumeItem{Built a real-time chat backend with a \textbf{transactional outbox} (PostgreSQL to Kafka) and Redis-backed Socket.IO fan-out; a load test of \textbf{1,000 messages from 50 concurrent users} had \textbf{zero lost or duplicated deliveries}.}
+      \resumeItem{Made sends \textbf{idempotent} via client message IDs: 10 concurrent retries stored exactly \textbf{one} message; membership checks blocked every non-member read and socket join.}
+      \resumeItem{Load-tested and traced burst latency to a serial outbox poller; rewrote it with batched Kafka sends and \texttt{SKIP LOCKED} draining, cutting p95 delivery from \textbf{32 s to under 0.9 s}.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \small{\item{
+    \textbf{Languages}{: Python, C++, C, JavaScript, SQL} \\
+    \textbf{ML / CV}{: PyTorch, TensorFlow, YOLOv8, SAM 3, OpenCV, ONNX, OpenVINO, VLM evaluation, ASR, RAG, Scikit-learn, NumPy, Pandas} \\
+    \textbf{Backend and Data}{: FastAPI, Node.js, Express.js, REST APIs, PostgreSQL, pgvector, MongoDB, Apache Airflow} \\
+    \textbf{Cloud and DevOps}{: AWS, GCP, Kubernetes, Docker, GitLab CI/CD, systemd, Sentry, ELK, Git} \\
+    \textbf{Frontend}{: React.js, React-Redux, HTML, CSS}
+  }}
+\end{itemize}
+
+%-----------ACHIEVEMENTS-----------
+\section{Achievements}
+\resumeSubHeadingListStart
+  \resumeProjectHeading
+    {\small Ranked \textbf{2nd} at CodeAcharya, a coding event at IIIT Kalyani with 500+ participants from colleges across the Kalyani region}{}
+  \resumeProjectHeading
+    {\small \textbf{3-star} coder on CodeChef}{}
+\resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Indian Institute of Information Technology, Kalyani}{Nov 2022 -- July 2026}
+    {B.Tech, Computer Science and Engineering -- CGPA 8.27}{Kalyani, India}
+    \resumeItemListStart
+      \resumeItem{\textbf{Coursework:} Data Structures and Algorithms, Operating Systems, DBMS, Computer Networks, Machine Learning, Software Engineering}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\end{document}
