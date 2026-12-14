@@ -92,7 +92,7 @@
 
 %-----------SUMMARY-----------
 \section{Summary}
-\small{Applied ML engineer shipping production computer-vision, VLM, speech and agentic-AI systems across 550+ restaurant outlets and 7,000+ cameras. Most interested in applied ML where model quality, latency, cost and reliability all matter.}
+\small{Applied AI engineer who builds, deploys and operates production computer-vision, VLM and agentic systems across 550+ restaurant outlets and 7,000+ cameras, from model training to CI/CD, Airflow scheduling and on-device inference.}
 
 %-----------EXPERIENCE-----------
 \section{Experience}
@@ -100,22 +100,22 @@
 
   \resumeSubheading
     {EatClub / Box8 (Data-Tech)}{Jan 2026 -- Present}
-    {Computer Vision \& ML (fraud prevention, anti-spoofing, MLOps)}{India}
+    {Data-Tech: computer vision, applied AI, MLOps}{India}
 
     \resumeSubSubheading
       {SDE-1 (Applied AI)}{Jun 2026 -- Present}
     \resumeItemListStart
       \resumeItem{Built execution-capable \textbf{Claude Code agents with custom Skills} running the ML lifecycle end to end (auto-annotation, YOLO/VLM training, evaluation, deployment), cutting model turnaround by \textbf{~90\%}.}
-      \resumeItem{Built agents for \textbf{Airflow failure root-cause analysis} and fleet operations, cutting manual ops effort by \textbf{80\%}.}
+      \resumeItem{Authored \textbf{fleet-operations Skills} that SSH into outlet PCs to deploy the vision app (pre-flight checks, OpenVINO verification, failure triage, audited auto-fixes) and to run attendance-failure RCA from logs; cut manual ops effort by \textbf{80\%}.}
       \resumeItem{Built a \textbf{RAG Slack assistant} (pgvector) that engineers use to search code across \textbf{16 repositories}.}
-      \resumeItem{Evaluated \textbf{VLMs/foundation models} for veg/non-veg classification and camera-inspection checks; built \textbf{ASR} order-ID extraction from call recordings.}
+      \resumeItem{Shipped \textbf{VLM pipelines on the OpenAI Batch API} for camera inspection (lens obstruction and cleaning, \textbf{\textasciitilde6.7K frames/day}) and pizza veg/non-veg audits, at \textbf{half} the standard API price.}
     \resumeItemListEnd
     \resumeSubSubheading
       {Software Engineering Intern (Computer Vision)}{Jan 2026 -- Jun 2026}
     \resumeItemListStart
       \resumeItem{Built the \textbf{CCTV attendance and anti-spoofing system} (dlib face-match, blink-liveness, YOLOv8/OpenVINO phone and screen detection) across \textbf{550+ outlets and 7,000+ cameras}, cutting proxy attendance from \textbf{22\% to 1\%} and lifting check-in success from \textbf{82\% to 98\%}.}
       \resumeItem{Designed \textbf{annotation pipelines} mixing human review with VLM and SAM 3 auto-annotation, cutting dataset turnaround from \textbf{weeks to days}.}
-      \resumeItem{Owned the \textbf{GitLab CI/CD} flow (pylint, mypy, bandit) and Airflow DAGs for production jobs; converted to full-time SDE-1.}
+      \resumeItem{Split shared monolith Docker images into \textbf{8 independently deployable CV services} (grooming, drink-bag, pizza, face-match, people count), each with its own GitLab CI/CD (pylint, mypy, bandit), tests and Airflow task.}
     \resumeItemListEnd
 
   \resumeSubheading
@@ -156,8 +156,9 @@
 \begin{itemize}[leftmargin=0.15in, label={}]
   \small{\item{
     \textbf{Languages}{: Python, C++, C, JavaScript, SQL} \\
-    \textbf{ML / CV}{: PyTorch, TensorFlow, YOLOv8, SAM 3, OpenCV, ONNX, OpenVINO, VLM evaluation, ASR, RAG, Scikit-learn, NumPy, Pandas} \\
-    \textbf{Backend and Data}{: FastAPI, Node.js, Express.js, REST APIs, PostgreSQL, pgvector, MongoDB, Apache Airflow} \\
+    \textbf{ML / CV}{: PyTorch, YOLOv8, SAM 3, OpenCV, ONNX, OpenVINO, dlib, Scikit-learn, NumPy, Pandas} \\
+    \textbf{LLM / Agents}{: VLM pipelines, OpenAI Batch API, RAG, pgvector, Claude Code Skills, Whisper ASR} \\
+    \textbf{Backend and Data}{: FastAPI, Node.js, Express.js, PostgreSQL, MongoDB, Redis, Kafka, Apache Airflow} \\
     \textbf{Cloud and DevOps}{: AWS, GCP, Kubernetes, Docker, GitLab CI/CD, systemd, Sentry, ELK, Git} \\
     \textbf{Frontend}{: React.js, React-Redux, HTML, CSS}
   }}
@@ -178,9 +179,6 @@
   \resumeSubheading
     {Indian Institute of Information Technology, Kalyani}{Nov 2022 -- July 2026}
     {B.Tech, Computer Science and Engineering -- CGPA 8.27}{Kalyani, India}
-    \resumeItemListStart
-      \resumeItem{\textbf{Coursework:} Data Structures and Algorithms, Operating Systems, DBMS, Computer Networks, Machine Learning, Software Engineering}
-    \resumeItemListEnd
 \resumeSubHeadingListEnd
 
 \end{document}
